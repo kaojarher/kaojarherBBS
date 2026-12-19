@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>討論板</title>
+<style>
+:root{--bg:#eef1ee;--card:#fff;--tx:#1c2421;--mut:#66706b;--ac:#0d7a5f;--ac2:#e8f4ef;--bd:#d9dfdb;--bad:#b3261e;--wn:#9a6700;--gold:#b7791f;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--bg:#121714;--card:#1a211d;--tx:#e6ece8;--mut:#93a09a;--ac:#4fc9a4;--ac2:#1f2e27;--bd:#2b3730;--bad:#ff8a80;--wn:#e3b341;--gold:#e3b341}}
+*{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-top:env(safe-area-inset-top,0);touch-action:manipulation}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+h1{font-size:1.1rem;margin:0 auto 0 0;cursor:pointer}
+h2{font-size:1.2rem;margin:.2em 0}
+select,input,textarea,button{font:inherit;color:inherit}
+select,input[type=text],input[type=email],input[type=password],input[type=url],input[type=date],input[type=number],textarea{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;width:100%;min-height:44px;font-size:16px}
+select{width:auto;max-width:9.5rem}
+input[type=date]{width:auto}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none}
+textarea{resize:vertical;min-height:90px}
+button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.ghost{background:none;color:var(--ac);padding:6px 10px;min-height:40px}
+button.sec{background:var(--ac2);color:var(--ac)}
+button.bad{background:var(--bad);color:#fff}
+:is(button,select,input,textarea,summary,a):focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+label.sw{display:flex;gap:8px;align-items:center;font-size:.92rem;color:var(--mut);min-height:44px}
+main,.wiz{max-width:820px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom,0))}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;flex-wrap:wrap}
+.post{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.post.pin{border-left-color:var(--gold)}
+.reply{margin:10px 0 0 10px;padding:10px 12px;background:var(--ac2);border-radius:8px;border-left:3px solid var(--ac)}
+.meta{font-size:.85rem;color:var(--mut)}.meta b{color:var(--tx)}
+.body{white-space:pre-wrap;word-break:break-word;margin:6px 0}
+.geo{font-size:.82rem;color:var(--mut);border-top:1px dashed var(--bd);padding-top:6px;margin-top:6px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;font-size:.9rem;align-items:center}
+.tag{font-size:.78rem;color:var(--ac)}
+.badge{display:inline-block;font-size:.76rem;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:0 8px;margin-right:4px}
+.err{color:var(--bad);font-size:.9rem;min-height:1.2em}
+.notice{background:var(--ac2);border:1px solid var(--ac);border-radius:10px;padding:10px 14px;margin-bottom:14px;white-space:pre-wrap}
+dialog{border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);max-width:min(94vw,420px);width:100%;max-height:88vh;overflow:auto}
+dialog::backdrop{background:#0008}
+dialog form{display:grid;gap:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto}.tabs button{background:var(--ac2);color:var(--ac);flex:1;white-space:nowrap}.tabs button.on{background:var(--ac);color:#fff}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+.item{border-bottom:1px solid var(--bd);padding:8px 0;word-break:break-word}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+.bcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;min-height:88px}
+.bcard:active,.bcard:hover{border-color:var(--ac)}
+.bcard b{font-size:1.05rem;color:var(--ac)}
+.sec-h{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.bar{height:6px;background:var(--ac2);border-radius:3px;margin-top:4px}.bar i{display:block;height:100%;background:var(--ac);border-radius:3px}
+.sum{background:var(--ac2);border-radius:8px;padding:8px 12px;margin:10px 0}
+details{border:1px solid var(--bd);border-radius:8px;margin:8px 0;padding:0 12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.bform label{display:block;margin:8px 0}.bform label.sw{display:flex}
+.stp{display:flex;gap:4px;list-style:none;padding:0;margin:12px 0;flex-wrap:wrap}
+.stp li{flex:1;min-width:5.5rem;text-align:center;font-size:.82rem;padding:6px 4px;border-radius:6px;background:var(--ac2);color:var(--mut)}
+.stp li.on{background:var(--ac);color:#fff}.stp li.done{color:var(--ac)}
+.chk{list-style:none;padding:0}.chk .ok{color:var(--ac)}.chk .no{color:var(--bad)}.chk .wn{color:var(--wn)}
+.code{font:13px/1.4 ui-monospace,Consolas,monospace;min-height:240px;white-space:pre}
+.log{font-size:.88rem;color:var(--mut);white-space:pre-wrap;min-height:2em}
+.keybox{font:1.05rem ui-monospace,Consolas,monospace;letter-spacing:.04em;word-break:break-all}
+ol.how{padding-left:1.3em}ol.how li{margin:.3em 0}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}main,.wiz{padding:20px 24px 60px}.reply{margin-left:18px}}
+@media(max-width:480px){select{max-width:7.5rem}.row>button{flex:1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="cfg" type="application/json">null</script>
+<script>
+/* ============ 內嵌的 Apps Script 後端（安裝精靈會填入管理金鑰） ============ */
+const CODE = String.raw`/* 討論板後端：貼到「Google 試算表 → 擴充功能 → Apps Script」（容器綁定腳本） */
+const ADMIN_KEY = '__KEY__';
+const HEAD = {
+  Users: ['email', 'nick', 'created', 'status'],
+  Posts: ['id', 'time', 'parent', 'nick', 'email', 'content', 'ip', 'country', 'region', 'city', 'board', 'pin', 'best'],
+  Sessions: ['token', 'email', 'nick', 'time'],
+  Settings: ['key', 'value'],
+  Codes: ['email', 'nick', 'mode', 'hash', 'expires', 'tries', 'sent'],
+  Boards: ['id', 'name', 'desc', 'welcomeOn', 'welcome', 'rules', 'order', 'updated']
+};
+const SESSION_MS = 30 * 864e5;
+
+function sh(n) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let s = ss.getSheetByName(n);
+  if (!s) {
+    s = ss.insertSheet(n);
+    s.getRange('A:N').setNumberFormat('@');
+    s.appendRow(HEAD[n]);
+    s.setFrozenRows(1);
+  } else {
+    const c = s.getLastColumn(), w = HEAD[n].length;
+    if (c < w) { // 舊版升級：補上新欄位
+      s.getRange(1, c + 1, s.getMaxRows(), w - c).setNumberFormat('@');
+      s.getRange(1, c + 1, 1, w - c).setValues([HEAD[n].slice(c)]);
+    }
+  }
+  return s;
+}
+function rows(n) {
+  const v = sh(n).getDataRange().getValues();
+  const h = v.shift();
+  return v.map(r => Object.fromEntries(h.map((k, i) => [k, r[i]])));
+}
+function delRows(n, fn) {
+  const s = sh(n), v = s.getDataRange().getValues(), h = v[0];
+  for (let i = v.length - 1; i >= 1; i--) {
+    const o = {};
+    h.forEach((k, j) => { o[k] = v[i][j]; });
+    if (fn(o)) s.deleteRow(i + 1);
+  }
+}
+function clean(s, max) { return String(s == null ? '' : s).trim().slice(0, max); }
+function out(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+function cfg() {
+  const o = {};
+  rows('Settings').forEach(r => { o[r.key] = String(r.value); });
+  return o;
+}
+function setCfg(k, val) {
+  const s = sh('Settings'), v = s.getDataRange().getValues();
+  for (let i = 1; i < v.length; i++) {
+    if (v[i][0] === k) { s.getRange(i + 1, 2).setValue(String(val)); return; }
+  }
+  s.appendRow([k, String(val)]);
+}
+function site() {
+  const c = cfg();
+  return { title: c.title || '討論板', regOpen: c.regOpen !== '0', notice: c.notice || '', verify: c.verify !== '0' };
+}
+
+/* ---- 看板 ---- */
+function boards() {
+  let b = rows('Boards');
+  if (!b.length) {
+    sh('Boards').appendRow(['main', '綜合討論', '歡迎來到這裡，自由交流。', '1',
+      '歡迎來到本討論板！\n發言前請先閱讀板規。',
+      '1. 互相尊重，禁止人身攻擊。\n2. 禁止廣告、詐騙與違法內容。\n3. 發表前先搜尋，避免重複主題。\n4. 違規者將被刪文或停權。',
+      '1', Date.now()]);
+    b = rows('Boards');
+  }
+  return b;
+}
+function bView(b, full) {
+  const o = { id: b.id, name: b.name, desc: b.desc, order: Number(b.order) || 0 };
+  if (full) {
+    o.welcomeOn = b.welcomeOn === '1'; o.welcome = b.welcome; o.rules = b.rules; o.updated = Number(b.updated);
+  }
+  return o;
+}
+function bid(p) { return p.board || 'main'; }
+function pubPost(p) {
+  return {
+    id: p.id, time: Number(p.time), parent: p.parent, nick: p.nick, content: p.content,
+    country: p.country, region: p.region, city: p.city, pin: p.pin === '1', best: p.best === '1'
+  }; // 不回傳 email 與 IP
+}
+
+function doGet(e) {
+  const c = cfg(), q = (e && e.parameter) || {};
+  if (q.a === 'status') return out({ ok: true, installed: c.installed === '1' });
+  if (c.installed !== '1') return out({ ok: false, error: '尚未完成安裝' });
+  const bs = boards().sort((x, y) => (Number(x.order) || 0) - (Number(y.order) || 0));
+  if (q.board) {
+    const b = bs.find(x => x.id === q.board);
+    if (!b) return out({ ok: false, error: '找不到這個看板' });
+    const posts = rows('Posts').filter(r => bid(r) === b.id).slice(-500).map(pubPost);
+    return out({ ok: true, site: site(), board: bView(b, true), posts: posts });
+  }
+  const st = {};
+  rows('Posts').forEach(r => {
+    const s = st[bid(r)] || (st[bid(r)] = { n: 0, last: 0 });
+    if (!r.parent) s.n++;
+    s.last = Math.max(s.last, Number(r.time));
+  });
+  return out({
+    ok: true, site: site(),
+    boards: bs.map(b => Object.assign(bView(b, false), { posts: (st[b.id] || { n: 0 }).n, last: (st[b.id] || { last: 0 }).last }))
+  });
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const d = JSON.parse(e.postData.contents), a = String(d.action);
+    if (a === 'setup') return out(setup(d));
+    if (cfg().installed !== '1') throw new Error('尚未完成安裝');
+    if (a === 'sendCode') return out(sendCode(d));
+    if (a === 'verify') return out(verifyCode(d));
+    if (a === 'register') return out(register(d));
+    if (a === 'login') return out(login(d));
+    if (a === 'post') return out(addPost(d));
+    if (a.indexOf('a_') === 0) {
+      if (d.key !== ADMIN_KEY) throw new Error('管理金鑰錯誤');
+      return out(admin(a, d));
+    }
+    throw new Error('未知的操作');
+  } catch (err) {
+    return out({ ok: false, error: String(err.message || err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function setup(d) {
+  if (d.key !== ADMIN_KEY) throw new Error('管理金鑰錯誤');
+  if (cfg().installed === '1') throw new Error('系統已安裝，無法重複安裝');
+  ['Users', 'Posts', 'Sessions', 'Settings', 'Codes', 'Boards'].forEach(sh);
+  boards();
+  setCfg('title', clean(d.title, 40) || '討論板');
+  setCfg('regOpen', d.regOpen ? '1' : '0');
+  setCfg('notice', '');
+  setCfg('verify', d.verify === false ? '0' : '1');
+  setCfg('installed', '1');
+  return { ok: true };
+}
+
+function session(email, nick) {
+  const token = Utilities.getUuid();
+  sh('Sessions').appendRow([token, email, nick, Date.now()]);
+  return { ok: true, token: token, nick: nick };
+}
+function register(d) {
+  if (site().verify) throw new Error('請使用 Email 驗證碼流程');
+  if (!site().regOpen) throw new Error('目前暫停開放註冊');
+  const email = clean(d.email, 100).toLowerCase(), nick = clean(d.nick, 20);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Email 格式不正確');
+  if (nick.length < 2) throw new Error('暱稱至少 2 個字');
+  if (rows('Users').some(u => String(u.nick).toLowerCase() === nick.toLowerCase()))
+    throw new Error('此暱稱已被使用，請換一個');
+  sh('Users').appendRow([email, nick, Date.now(), 'active']);
+  return session(email, nick);
+}
+function login(d) {
+  if (site().verify) throw new Error('請使用 Email 驗證碼流程');
+  const email = clean(d.email, 100).toLowerCase(), nick = clean(d.nick, 20);
+  const u = rows('Users').find(u => u.email === email && String(u.nick).toLowerCase() === nick.toLowerCase());
+  if (!u) throw new Error('找不到此 Email 與暱稱的組合');
+  if (u.status === 'banned') throw new Error('此帳號已被停權');
+  return session(email, u.nick);
+}
+function addPost(d) {
+  const s = rows('Sessions').find(r => r.token === d.token && Date.now() - Number(r.time) < SESSION_MS);
+  if (!s) throw new Error('登入已失效，請重新登入');
+  const u = rows('Users').find(u => u.email === s.email && u.nick === s.nick);
+  if (!u) throw new Error('登入已失效，請重新登入');
+  if (u.status === 'banned') throw new Error('此帳號已被停權，無法留言');
+  const content = clean(d.content, 2000);
+  if (!content) throw new Error('內容不可空白');
+  const parent = clean(d.parent, 20);
+  let board = clean(d.board, 20);
+  if (parent) {
+    const par = rows('Posts').find(p => p.id === parent);
+    if (!par) throw new Error('要回覆的留言不存在');
+    board = bid(par);
+  }
+  if (!boards().some(b => b.id === board)) throw new Error('看板不存在');
+  const id = Utilities.getUuid().replace(/-/g, '').slice(0, 10);
+  sh('Posts').appendRow([id, Date.now(), parent, s.nick, s.email, content,
+    clean(d.ip, 45), clean(d.country, 60), clean(d.region, 60), clean(d.city, 60), board, '', '']);
+  return { ok: true, id: id };
+}
+
+function findUser(email, nick) {
+  return rows('Users').find(u => u.email === email && String(u.nick).toLowerCase() === nick.toLowerCase());
+}
+function hashCode(email, code) {
+  return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, email + '|' + code + '|' + ADMIN_KEY));
+}
+function remainingQuota() {
+  try { return MailApp.getRemainingDailyQuota(); } catch (e) { return null; }
+}
+function sendCode(d) {
+  if (!site().verify) throw new Error('驗證碼登入未啟用');
+  const email = clean(d.email, 100).toLowerCase(), nick = clean(d.nick, 20), mode = d.mode === 'reg' ? 'reg' : 'log';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Email 格式不正確');
+  if (nick.length < 2) throw new Error('暱稱至少 2 個字');
+  if (mode === 'reg') {
+    if (!site().regOpen) throw new Error('目前暫停開放註冊');
+    if (rows('Users').some(u => String(u.nick).toLowerCase() === nick.toLowerCase())) throw new Error('此暱稱已被使用，請換一個');
+  } else {
+    const u = findUser(email, nick);
+    if (!u) throw new Error('找不到此 Email 與暱稱的組合');
+    if (u.status === 'banned') throw new Error('此帳號已被停權');
+  }
+  const now = Date.now();
+  if (rows('Codes').some(r => r.email === email && now - Number(r.sent) < 60000)) throw new Error('請稍候 60 秒再重新寄送');
+  if (MailApp.getRemainingDailyQuota() < 1) throw new Error('今日寄信額度已用完，請明天再試或聯絡管理員');
+  const code = String(parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 8), 16) % 900000 + 100000);
+  delRows('Codes', r => r.email === email || now - Number(r.sent) > 864e5);
+  MailApp.sendEmail(email, '[' + site().title + '] 您的驗證碼：' + code,
+    '您的驗證碼是：' + code + '\n\n10 分鐘內有效。若這不是您本人的操作，請直接忽略此信。');
+  sh('Codes').appendRow([email, nick, mode, hashCode(email, code), now + 600000, 0, now]);
+  return { ok: true };
+}
+function verifyCode(d) {
+  const email = clean(d.email, 100).toLowerCase(), nick = clean(d.nick, 20), code = clean(d.code, 10);
+  const s = sh('Codes'), v = s.getDataRange().getValues();
+  let idx = -1;
+  for (let i = v.length - 1; i >= 1; i--) { if (v[i][0] === email) { idx = i; break; } }
+  if (idx < 0) throw new Error('請先取得驗證碼');
+  const r = v[idx];
+  if (Date.now() > Number(r[4])) throw new Error('驗證碼已過期，請重新寄送');
+  if (Number(r[5]) >= 5) throw new Error('嘗試次數過多，請重新寄送驗證碼');
+  if (String(r[1]).toLowerCase() !== nick.toLowerCase()) throw new Error('請使用寄送驗證碼時填寫的暱稱');
+  if (r[3] !== hashCode(email, code)) {
+    s.getRange(idx + 1, 6).setValue(String(Number(r[5]) + 1));
+    throw new Error('驗證碼錯誤');
+  }
+  delRows('Codes', x => x.email === email);
+  if (r[2] === 'reg') {
+    if (!site().regOpen) throw new Error('目前暫停開放註冊');
+    if (rows('Users').some(u => String(u.nick).toLowerCase() === nick.toLowerCase())) throw new Error('此暱稱已被使用，請重新註冊');
+    sh('Users').appendRow([email, r[1], Date.now(), 'active']);
+    return session(email, r[1]);
+  }
+  const u = findUser(email, nick);
+  if (!u) throw new Error('找不到此帳號');
+  if (u.status === 'banned') throw new Error('此帳號已被停權');
+  return session(email, u.nick);
+}
+
+function admin(a, d) {
+  if (a === 'a_verify') return { ok: true };
+  if (a === 'a_data') {
+    return {
+      ok: true, site: site(), quota: remainingQuota(),
+      boards: boards().map(b => bView(b, true)).sort((x, y) => x.order - y.order),
+      posts: rows('Posts').slice(-300).reverse().map(p => ({
+        id: p.id, time: Number(p.time), parent: p.parent, nick: p.nick, email: p.email, content: p.content,
+        ip: p.ip, country: p.country, region: p.region, city: p.city, board: bid(p), pin: p.pin === '1', best: p.best === '1'
+      })),
+      users: rows('Users').map(u => ({
+        email: u.email, nick: u.nick, created: Number(u.created), status: u.status || 'active'
+      }))
+    };
+  }
+  if (a === 'a_range') {
+    const from = Number(d.from), to = Number(d.to), only = clean(d.board, 20);
+    if (!(from <= to)) throw new Error('日期區間不正確');
+    const all = rows('Posts'), byId = {};
+    all.forEach(p => { byId[p.id] = p; });
+    const inR = all.filter(p => { const t = Number(p.time); return t >= from && t <= to && (!only || bid(p) === only); });
+    const cut = inR.length > 8000, use = cut ? inR.slice(-8000) : inR, roots = {};
+    use.forEach(p => { if (p.parent && byId[p.parent]) roots[p.parent] = byId[p.parent]; });
+    const slim = (p, n) => ({ id: p.id, time: Number(p.time), parent: p.parent, nick: p.nick, content: String(p.content).slice(0, n) });
+    return { ok: true, truncated: cut, posts: use.map(p => slim(p, 2000)), roots: Object.keys(roots).map(k => slim(roots[k], 200)) };
+  }
+  if (a === 'a_flag') {
+    const s = sh('Posts'), v = s.getDataRange().getValues();
+    const cp = HEAD.Posts.indexOf('pin') + 1, cb = HEAD.Posts.indexOf('best') + 1;
+    for (let i = 1; i < v.length; i++) {
+      if (v[i][0] === d.id) {
+        if (v[i][2]) throw new Error('只能對主題設定置頂或精華');
+        if (d.pin !== undefined) s.getRange(i + 1, cp).setValue(d.pin ? '1' : '');
+        if (d.best !== undefined) s.getRange(i + 1, cb).setValue(d.best ? '1' : '');
+        return { ok: true };
+      }
+    }
+    throw new Error('找不到這則留言');
+  }
+  if (a === 'a_boardSave') {
+    const name = clean(d.name, 30);
+    if (!name) throw new Error('請填寫看板名稱');
+    boards();
+    const id = clean(d.id, 20) || ('b' + Utilities.getUuid().replace(/-/g, '').slice(0, 8));
+    const s = sh('Boards'), v = s.getDataRange().getValues();
+    const welcome = clean(d.welcome, 2000), rules = clean(d.rules, 2000);
+    const row = [id, name, clean(d.desc, 120), d.welcomeOn ? '1' : '0', welcome, rules, String(Number(d.order) || 0), Date.now()];
+    for (let i = 1; i < v.length; i++) {
+      if (v[i][0] === id) {
+        if (String(v[i][4]) === welcome && String(v[i][5]) === rules) row[7] = Number(v[i][7]) || Date.now();
+        s.getRange(i + 1, 1, 1, row.length).setValues([row]);
+        return { ok: true, id: id };
+      }
+    }
+    s.appendRow(row);
+    return { ok: true, id: id };
+  }
+  if (a === 'a_boardDel') {
+    const id = clean(d.id, 20);
+    if (boards().length <= 1) throw new Error('至少要保留一個看板');
+    delRows('Posts', p => bid(p) === id);
+    delRows('Boards', b => b.id === id);
+    return { ok: true };
+  }
+  if (a === 'a_delPost') {
+    const id = clean(d.id, 20);
+    if (!id) throw new Error('缺少留言編號');
+    delRows('Posts', p => p.id === id || p.parent === id);
+    return { ok: true };
+  }
+  if (a === 'a_setStatus') {
+    const s = sh('Users'), v = s.getDataRange().getValues();
+    for (let i = 1; i < v.length; i++) {
+      if (String(v[i][1]) === d.nick) {
+        s.getRange(i + 1, 4).setValue(d.status === 'banned' ? 'banned' : 'active');
+        return { ok: true };
+      }
+    }
+    throw new Error('找不到此會員');
+  }
+  if (a === 'a_delUser') {
+    delRows('Users', u => String(u.nick) === d.nick);
+    delRows('Sessions', s => String(s.nick) === d.nick);
+    return { ok: true };
+  }
+  if (a === 'a_save') {
+    setCfg('title', clean(d.title, 40) || '討論板');
+    setCfg('regOpen', d.regOpen ? '1' : '0');
+    setCfg('verify', d.verify ? '1' : '0');
+    setCfg('notice', clean(d.notice, 300));
+    return { ok: true };
+  }
+  throw new Error('未知的管理操作');
+}
+`;
+
+/* ============ 共用工具 ============ */
+const $ = s => document.querySelector(s);
+const LS = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ v==null ? localStorage.removeItem(k) : localStorage.setItem(k,v); }catch(e){} }
+};
+const SS = {
+  get(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ v==null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k,v); }catch(e){} }
+};
+function h(tag, props, ...kids){
+  const e = document.createElement(tag);
+  Object.entries(props||{}).forEach(([k,v])=>{ k.startsWith('on') ? e.addEventListener(k.slice(2),v) : e.setAttribute(k,v); });
+  kids.flat().forEach(c=>e.append(c));
+  return e;
+}
+const CFG = (()=>{ try{ return JSON.parse($('#cfg').textContent); }catch(e){ return null; } })();
+let API = (CFG && CFG.api) || LS.get('api');
+async function api(body, url){
+  const r = await fetch(url||API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  return r.json();
+}
+function genKey(){
+  const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', a=new Uint32Array(24);
+  crypto.getRandomValues(a);
+  return Array.from(a,x=>c[x%c.length]).join('');
+}
+function download(name,text,type){
+  const a = h('a',{href:URL.createObjectURL(new Blob([text],{type:type||'text/plain'})),download:name});
+  document.body.append(a); a.click(); a.remove();
+}
+function copy(text,btn){
+  const done=()=>{ const t=btn.textContent; btn.textContent='已複製'; setTimeout(()=>btn.textContent=t,1500); };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done,()=>{});
+}
+
+/* ============ 安裝精靈 ============ */
+function installer(){
+  const app = $('#app');
+  const st = {step:0,title:'我的討論板',reg:true,verify:true,key:genKey(),url:'',installed:false};
+  const names = ['環境檢查','網站設定','後端程式','連線與安裝','完成'];
+  const frame = body => app.replaceChildren(h('div',{class:'wiz'},
+    h('h1',{},'討論板安裝精靈'),
+    h('ol',{class:'stp'},names.map((n,i)=>h('li',{class:i===st.step?'on':i<st.step?'done':''},n))),
+    h('div',{class:'box'},body)));
+  const go = n => { st.step=n; [s0,s1,s2,s3,s4][n](); };
+
+  function s0(){
+    const ul = h('ul',{class:'chk'});
+    const add = (ok,t,warn)=>ul.append(h('li',{class:ok?'ok':warn?'wn':'no'},(ok?'✔ ':warn?'⚠ ':'✘ ')+t));
+    const feats = [['fetch',!!window.fetch],['dialog',typeof HTMLDialogElement==='function'],['crypto',!!(window.crypto&&crypto.getRandomValues)]];
+    const bad = feats.some(f=>!f[1]);
+    const next = h('button',bad?{disabled:''}:{onclick:()=>go(1)},'下一步');
+    frame([h('p',{},'這個精靈會帶你完成安裝：產生後端程式、連接 Google 試算表、建立資料表與管理金鑰。全程只需要這一個 HTML 檔。'),ul,next]);
+    feats.forEach(([n,ok])=>add(ok,'瀏覽器支援 '+n));
+    try{ localStorage.setItem('_t','1'); localStorage.removeItem('_t'); add(true,'localStorage 可用'); }
+    catch(e){ add(false,'localStorage 不可用（只影響登入狀態記憶）',true); }
+    (async()=>{
+      for (const [n,u] of [['IP 地點查詢（ipwho.is）','https://ipwho.is/'],['翻譯服務（translate.googleapis.com）','https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q=hello']]){
+        try{ const r = await fetch(u); add(r.ok,n+(r.ok?' 可連線':' 回應異常'),!r.ok); }
+        catch(e){ add(false,n+' 無法連線，相關功能會降級',true); }
+      }
+    })();
+  }
+  function s1(){
+    const t = h('input',{type:'text',maxlength:40,value:st.title});
+    const r = h('input',{type:'checkbox'}); r.checked = st.reg;
+    const vf = h('input',{type:'checkbox'}); vf.checked = st.verify;
+    const k = h('div',{class:'keybox'},st.key);
+    t.oninput = ()=>st.title=t.value; r.onchange = ()=>st.reg=r.checked; vf.onchange = ()=>st.verify=vf.checked;
+    frame([
+      h('label',{},'網站名稱',t),
+      h('label',{class:'sw'},r,'開放新會員註冊（之後可在管理後台修改）'),
+      h('label',{class:'sw'},vf,'啟用 Email 驗證碼登入（建議；由你的 Google 帳號寄信，額度有限）'),
+      h('p',{},'管理金鑰（進入管理後台的唯一憑證）：'),k,
+      h('div',{class:'row'},h('button',{class:'sec',onclick:e=>{st.key=genKey();k.textContent=st.key;}},'重新產生'),
+        h('button',{class:'sec',onclick:e=>copy(st.key,e.target)},'複製')),
+      h('p',{class:'meta'},'請存進密碼管理器。金鑰只會寫入你自己的 Apps Script，遺失時可到該腳本中查看。系統會自動建立一個「綜合討論」看板，之後可在後台新增更多看板。'),
+      h('div',{class:'row'},h('button',{class:'sec',onclick:()=>go(0)},'上一步'),h('button',{onclick:()=>go(2)},'下一步'))
+    ]);
+  }
+  function s2(){
+    const code = CODE.replace('__KEY__',st.key);
+    const ta = h('textarea',{class:'code',readonly:'',spellcheck:'false'}); ta.value = code;
+    frame([
+      h('ol',{class:'how'},
+        h('li',{},'開啟 Google 試算表，建立一份新的空白試算表。'),
+        h('li',{},'選「擴充功能 → Apps Script」，刪除原有內容，貼上下方程式碼並儲存。'),
+        h('li',{},'按「部署 → 新增部署作業 → 網頁應用程式」。「執行身分」選「我」，「誰可以存取」選「所有人」，完成授權（會要求寄送 Email 的權限，供驗證碼使用）。'),
+        h('li',{},'複製「網頁應用程式網址」（結尾為 /exec），下一步貼上。')),
+      ta,
+      h('div',{class:'row'},h('button',{class:'sec',onclick:e=>copy(code,e.target)},'複製程式碼'),
+        h('button',{class:'sec',onclick:()=>download('Code.gs',code)},'下載 Code.gs')),
+      h('div',{class:'row'},h('button',{class:'sec',onclick:()=>go(1)},'上一步'),h('button',{onclick:()=>go(3)},'下一步'))
+    ]);
+  }
+  function s3(){
+    const u = h('input',{type:'url',placeholder:'https://script.google.com/macros/s/…/exec',value:st.url});
+    const log = h('div',{class:'log'});
+    const test = h('button',{class:'sec'},'測試連線');
+    const inst = h('button',{disabled:''},'執行安裝');
+    const say = t => log.textContent += t+'\n';
+    const endpoint = () => u.value.trim();
+    u.oninput = ()=>{ st.url=endpoint(); inst.disabled=true; };
+    test.onclick = async()=>{
+      log.textContent=''; const url=endpoint();
+      if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)){ say('✘ 網址格式不符，應為 https://script.google.com/…/exec'); return; }
+      try{
+        const j = await (await fetch(url+'?a=status')).json();
+        st.installed = !!j.installed;
+        say(j.installed?'⚠ 連線成功，但此後端已安裝過。':'✔ 連線成功，後端尚未安裝。');
+        inst.textContent = j.installed?'略過，前往完成':'執行安裝'; inst.disabled=false;
+      }catch(e){ say('✘ 無法取得回應。請確認部署時「誰可以存取」為「所有人」，且使用 /exec 網址。'); }
+    };
+    inst.onclick = async()=>{
+      inst.disabled=true; const url=endpoint();
+      if (st.installed){ st.url=url; return go(4); }
+      say('建立資料表…');
+      try{
+        const r = await api({action:'setup',key:st.key,title:st.title,regOpen:st.reg,verify:st.verify},url);
+        if (!r.ok) throw new Error(r.error);
+        say('✔ 安裝完成'); st.url=url; setTimeout(()=>go(4),600);
+      }catch(e){ say('✘ '+e.message); inst.disabled=false; }
+    };
+    frame([h('label',{},'網頁應用程式網址',u),h('div',{class:'row'},test,inst),log,
+      h('div',{class:'row'},h('button',{class:'sec',onclick:()=>go(2)},'上一步'))]);
+  }
+  function s4(){
+    frame([
+      h('h2',{},'🎉 安裝完成'),
+      h('p',{},'建議流程：先下載「已設定好的檔案」，把它放到你的網站空間（例如 GitHub Pages、Netlify），再分享給大家。這份檔案已內嵌後端網址，不會再出現安裝精靈。'),
+      h('div',{class:'row'},
+        h('button',{onclick:()=>download('bbs.html',buildConfigured(st.url),'text/html')},'下載已設定的 bbs.html'),
+        h('button',{class:'sec',onclick:()=>{ LS.set('api',st.url); API=st.url; bbs(); }},'直接進入討論板')),
+      h('p',{class:'meta'},'管理後台：進入討論板首頁後，點頁面底部的「管理」並輸入管理金鑰。金鑰：'+st.key)
+    ]);
+  }
+  s0();
+}
+function buildConfigured(url){
+  const d = document.documentElement.cloneNode(true);
+  d.querySelector('#app').replaceChildren();
+  d.querySelector('#cfg').textContent = JSON.stringify({api:url});
+  return '<!DOCTYPE html>\n'+d.outerHTML;
+}
+
+/* ============ 討論板 ============ */
+const LANGS = {'zh-TW':'繁體中文','zh-CN':'简体中文','en':'English','ja':'日本語','ko':'한국어','es':'Español','fr':'Français','de':'Deutsch','pt':'Português','ru':'Русский','vi':'Tiếng Việt','th':'ไทย','id':'Indonesia','ar':'العربية'};
+function guessLang(){
+  const n = navigator.language || 'zh-TW';
+  if (/^zh/i.test(n)) return /TW|HK|MO|Hant/i.test(n) ? 'zh-TW' : 'zh-CN';
+  const b = n.split('-')[0]; return LANGS[b] ? b : 'en';
+}
+const S = {token:LS.get('tk'),nick:LS.get('nk'),posts:[],board:null,tab:'',view:'home',
+  site:{title:'討論板',regOpen:true,notice:'',verify:true},
+  lang:LS.get('lang')||guessLang(),auto:LS.get('auto')!=='0',orig:new Set(),geo:null,mode:'reg',astep:'ask',key:SS.get('ak')};
+const TR = new Map();
+
+async function geo(){
+  if (S.geo) return S.geo;
+  try{ const j = await (await fetch('https://ipwho.is/')).json();
+    if (j.success) return S.geo={ip:j.ip,country:j.country,region:j.region,city:j.city}; }catch(e){}
+  try{ const j = await (await fetch('https://ipapi.co/json/')).json();
+    if (j.ip) return S.geo={ip:j.ip,country:j.country_name,region:j.region,city:j.city}; }catch(e){}
+  return {ip:'',country:'未知',region:'',city:''};
+}
+const chunks = (t,n)=>t.match(new RegExp('[\\s\\S]{1,'+n+'}','g'))||[];
+async function viaGoogle(text,tl){
+  let out='',src='';
+  for (const c of chunks(text,800)){
+    const r = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+encodeURIComponent(tl)+'&dt=t&q='+encodeURIComponent(c));
+    if (!r.ok) throw new Error('gtx');
+    const j = await r.json(); out += j[0].map(x=>x[0]).join(''); src = src || j[2] || '';
+  }
+  return {text:out,src};
+}
+async function viaMyMemory(text,tl){
+  let out='';
+  for (const c of chunks(text,450)){
+    const j = await (await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(c)+'&langpair=Autodetect|'+encodeURIComponent(tl))).json();
+    if (j.responseStatus!=200) throw new Error('mm');
+    out += j.responseData.translatedText;
+  }
+  return {text:out,src:''};
+}
+async function tr(text){
+  const key = S.lang+'|'+text;
+  if (TR.has(key)) return TR.get(key);
+  let res=null;
+  try{ res = await viaGoogle(text,S.lang); }catch(e){ try{ res = await viaMyMemory(text,S.lang); }catch(e2){} }
+  if (!res) return null;
+  const same = (res.src && res.src.split('-')[0]===S.lang.split('-')[0]) || res.text.trim()===text.trim();
+  const v = {text:res.text,src:res.src,same}; TR.set(key,v); return v;
+}
+function langName(c){ try{ return new Intl.DisplayNames([S.lang],{type:'language'}).of(c); }catch(e){ return c; } }
+const q = (a,id)=>document.querySelector('['+a+'="'+id+'"]');
+function paint(p){
+  const el = q('data-b',p.id); if (!el) return;
+  const t = S.auto && TR.get(S.lang+'|'+p.content), has = t && !t.same, so = S.orig.has(p.id);
+  el.textContent = has && !so ? t.text : p.content;
+  q('data-t',p.id).textContent = has ? (so?'已顯示原文':'已自動翻譯'+(t.src?'（'+langName(t.src)+' → '+LANGS[S.lang]+'）':'')) : '';
+  const bt = q('data-o',p.id); bt.hidden = !has; bt.textContent = so?'顯示翻譯':'顯示原文';
+}
+async function modCall(body){
+  try{
+    const x = await api({...body,key:S.key});
+    if (!x.ok){ alert(x.error); if (/金鑰/.test(x.error)){ S.key=null; SS.set('ak',null); } return; }
+    await load();
+  }catch(e){ alert(e.message); }
+}
+function postEl(p,isReply){
+  const loc = [p.city,p.region,p.country].filter(Boolean).join('，') || '未知';
+  const rbox = h('div');
+  const badges = [p.pin?h('span',{class:'badge'},'📌 置頂'):'',p.best?h('span',{class:'badge'},'★ 精華'):''];
+  const mod = S.key ? h('div',{class:'acts'},
+    isReply?'':[h('button',{class:'sec',onclick:()=>modCall({action:'a_flag',id:p.id,pin:!p.pin})},p.pin?'取消置頂':'置頂'),
+                h('button',{class:'sec',onclick:()=>modCall({action:'a_flag',id:p.id,best:!p.best})},p.best?'取消精華':'設為精華')],
+    h('button',{class:'bad',onclick:()=>{ if(confirm('刪除這則'+(isReply?'回應':'留言與其所有回應')+'？')) modCall({action:'a_delPost',id:p.id}); }},'刪除')) : '';
+  return h('article',{class:(isReply?'reply':'post')+(p.pin?' pin':'')},
+    h('div',{class:'meta'},badges,h('b',{},p.nick),' ・ '+new Date(p.time).toLocaleString(S.lang)),
+    h('div',{class:'body','data-b':p.id},p.content),
+    h('div',{class:'tag','data-t':p.id}),
+    h('div',{class:'acts'},
+      h('button',{class:'ghost','data-o':p.id,hidden:'',onclick:()=>{ S.orig.has(p.id)?S.orig.delete(p.id):S.orig.add(p.id); paint(p); }},'顯示原文'),
+      isReply?'':h('button',{class:'ghost',onclick:()=>openReply(p,rbox)},'回覆')),
+    h('div',{class:'geo'},'📍 來自 '+loc), mod, rbox);
+}
+function render(){
+  const list = $('#list'); list.replaceChildren();
+  const tops = S.posts.filter(p=>!p.parent && (S.tab!=='best'||p.best)).sort((a,b)=>(Number(b.pin)-Number(a.pin))||(b.time-a.time));
+  if (!tops.length) list.append(h('div',{class:'empty'},S.tab==='best'?'這個看板還沒有精華文章。':'還沒有人發言，登入後寫下第一則留言。'));
+  tops.forEach(p=>{
+    const el = postEl(p,false);
+    S.posts.filter(r=>r.parent===p.id).sort((a,b)=>a.time-b.time).forEach(r=>el.append(postEl(r,true)));
+    list.append(el);
+  });
+  S.posts.forEach(paint); translateAll();
+}
+async function translateAll(){
+  if (!S.auto) return;
+  const todo = S.posts.slice().sort((a,b)=>b.time-a.time).slice(0,60); let i=0;
+  const w = async()=>{ while(i<todo.length){ const p=todo[i++]; if(!TR.has(S.lang+'|'+p.content)) await tr(p.content); paint(p); } };
+  await Promise.all([w(),w(),w()]);
+}
+function composeBox(parent,onDone){
+  const ta = h('textarea',{maxlength:2000,placeholder:parent?'寫下回覆…':'想說些什麼？任何語言都可以，其他人會自動看到翻譯'});
+  const err = h('div',{class:'err'}), btn = h('button',{},parent?'送出回覆':'發表留言');
+  btn.onclick = async()=>{
+    if (!ta.value.trim()) return;
+    btn.disabled = true; err.textContent = '';
+    try{
+      const g = await geo();
+      const r = await api({action:'post',token:S.token,parent:parent||'',board:S.board&&S.board.id,content:ta.value,...g});
+      if (!r.ok) throw new Error(r.error);
+      ta.value = ''; await load(); onDone && onDone();
+    }catch(e){ err.textContent = e.message; if (/登入已失效/.test(e.message)) logout(true); }
+    btn.disabled = false;
+  };
+  return h('div',{},ta,h('div',{class:'row'},err,btn));
+}
+function openReply(p,box){
+  if (box.firstChild){ box.replaceChildren(); return; }
+  if (!S.token){ $('#dlg').showModal(); return; }
+  box.append(composeBox(p.id,()=>box.replaceChildren()));
+}
+function head(){
+  $('#who').textContent = S.token ? '👤 '+S.nick : '訪客';
+  $('#authBtn').textContent = S.token ? '登出' : '註冊 / 登入';
+  const c = $('#compose'); c.replaceChildren();
+  if (S.token) c.append(composeBox('',null));
+  else c.append(h('div',{class:'meta'},'你正以訪客身分瀏覽。',h('button',{class:'ghost',onclick:()=>$('#dlg').showModal()},'註冊或登入'),'後即可留言與回覆。'));
+}
+function applySite(){
+  document.title = S.site.title; $('#ttl').textContent = S.site.title;
+  const n = $('#notice'); n.replaceChildren();
+  if (S.site.notice) n.append(h('div',{class:'notice'},S.site.notice));
+  $('#tReg').hidden = !S.site.regOpen; if (!S.site.regOpen && S.mode==='reg') setMode('log'); goText();
+}
+function logout(silent){ S.token=S.nick=null; LS.set('tk',null); LS.set('nk',null); head(); if(!silent&&S.view==='board') render(); }
+function setMode(m){
+  S.mode = m;
+  $('#tReg').classList.toggle('on',m==='reg'); $('#tLog').classList.toggle('on',m==='log');
+  $('#aErr').textContent = ''; resetAuth();
+}
+function goText(){
+  $('#aGo').textContent = S.site.verify ? (S.astep==='code'?'驗證並進入':'寄送驗證碼') : (S.mode==='reg'?'註冊並進入':'登入');
+}
+function resetAuth(){
+  S.astep = 'ask';
+  $('#aEmail').readOnly = $('#aNick').readOnly = false;
+  $('#aCode').hidden = $('#aRe').hidden = $('#aBack').hidden = true;
+  $('#aCode').value = ''; $('#aInfo').textContent = ''; goText();
+}
+async function sendCodeReq(){
+  const email = $('#aEmail').value, nick = $('#aNick').value;
+  if (!email || nick.trim().length<2) throw new Error('請填寫 Email 與暱稱（至少 2 字）');
+  const r = await api({action:'sendCode',mode:S.mode,email,nick});
+  if (!r.ok) throw new Error(r.error);
+  S.astep = 'code';
+  $('#aEmail').readOnly = $('#aNick').readOnly = true;
+  $('#aCode').hidden = $('#aRe').hidden = $('#aBack').hidden = false;
+  $('#aInfo').textContent = '驗證碼已寄至 '+email+'，10 分鐘內有效（沒收到請查看垃圾郵件）。';
+  goText(); $('#aCode').focus();
+}
+
+/* ---------- 路由與畫面 ---------- */
+function show(v){
+  S.view = v;
+  ['home','welcome','board','admin'].forEach(x=>{ $('#v-'+x).hidden = x!==v; });
+  $('#back').hidden = v==='home';
+  window.scrollTo(0,0);
+}
+function nav(hash){ if (location.hash===hash) route(); else location.hash = hash; }
+function route(){
+  const hs = location.hash;
+  if (hs==='#admin' && S.key) return enterAdmin();
+  const m = hs.match(/^#b=([\w-]+)(?:&t=(best))?/);
+  if (m) return openBoard(m[1],m[2]||'');
+  openHome();
+}
+async function openHome(){
+  show('home'); S.board = null;
+  try{
+    const r = await (await fetch(API)).json();
+    if (!r.ok) throw new Error(r.error);
+    S.site = r.site; applySite(); renderBoards(r.boards);
+  }catch(e){ $('#boards').replaceChildren(h('div',{class:'empty'},'無法連線到後端：'+e.message)); }
+}
+function renderBoards(bs){
+  const g = $('#boards'); g.replaceChildren();
+  bs.forEach(b=>g.append(h('a',{class:'bcard',href:'#b='+b.id},
+    h('b',{},b.name),h('div',{class:'meta'},b.desc||''),
+    h('div',{class:'meta'},b.posts+' 個主題 ・ 最後活動 '+(b.last?new Date(b.last).toLocaleString(S.lang):'—')))));
+}
+async function fetchBoard(id){
+  const r = await (await fetch(API+'?board='+encodeURIComponent(id))).json();
+  if (!r.ok) throw new Error(r.error);
+  S.site = r.site; S.board = r.board; S.posts = r.posts;
+}
+async function openBoard(id,tab){
+  S.tab = tab;
+  try{ await fetchBoard(id); applySite(); }
+  catch(e){ show('home'); alert(e.message); return nav('#home'); }
+  const b = S.board;
+  if (b.welcomeOn && LS.get('ack:'+b.id)!==String(b.updated)) return showWelcome();
+  showBoard();
+}
+function infoBlocks(b){
+  return [h('h2',{},b.name),
+    b.welcome ? h('div',{class:'body'},b.welcome) : '',
+    b.rules ? h('div',{},h('b',{},'📜 板規'),h('div',{class:'body'},b.rules)) : ''];
+}
+function showWelcome(){
+  const b = S.board; show('welcome');
+  $('#v-welcome').replaceChildren(h('div',{class:'box'},infoBlocks(b),
+    h('div',{class:'row'},h('button',{class:'sec',onclick:()=>nav('#home')},'返回看板列表'),
+      h('button',{onclick:()=>{ LS.set('ack:'+b.id,String(b.updated)); showBoard(); }},'我已閱讀，進入看板'))));
+}
+function showBoard(){
+  const b = S.board; show('board'); document.title = b.name+' - '+S.site.title;
+  const tab = (t,label)=>h('button',{class:S.tab===t?'on':'',onclick:()=>nav('#b='+b.id+(t?'&t='+t:''))},label);
+  $('#bhead').replaceChildren(h('h2',{},b.name),h('div',{class:'meta'},b.desc||''),
+    h('div',{class:'tabs sec-h'},tab('','全部'),tab('best','★ 精華'),
+      h('button',{onclick:()=>{ $('#rbody').replaceChildren(...infoBlocks(b)); $('#rdlg').showModal(); }},'📜 板規')));
+  head(); render();
+}
+async function load(){
+  try{
+    if (S.view==='board' && S.board){ await fetchBoard(S.board.id); render(); }
+    else if (S.view==='home') await openHome();
+  }catch(e){ $('#list').replaceChildren(h('div',{class:'empty'},'無法連線到後端：'+e.message)); }
+}
+
+/* ---------- 管理後台 ---------- */
+function boardForm(b,reload){
+  const n = h('input',{type:'text',maxlength:30,value:b.name||'',placeholder:'看板名稱'});
+  const d = h('input',{type:'text',maxlength:120,value:b.desc||'',placeholder:'簡介'});
+  const o = h('input',{type:'number',value:b.order||0});
+  const w = h('input',{type:'checkbox'}); w.checked = !!b.welcomeOn;
+  const wt = h('textarea',{maxlength:2000,placeholder:'歡迎頁內容'}); wt.value = b.welcome||'';
+  const rl = h('textarea',{maxlength:2000,placeholder:'板規'}); rl.value = b.rules||'';
+  const msg = h('span',{class:'err'});
+  return h('div',{class:'bform'},
+    h('label',{},'名稱',n),h('label',{},'簡介',d),h('label',{},'排序（數字小的在前）',o),
+    h('label',{class:'sw'},w,'進入看板前先顯示歡迎頁（板規更新後會再次顯示）'),
+    h('label',{},'歡迎頁內容',wt),h('label',{},'板規',rl),
+    h('div',{class:'row'},msg,
+      b.id ? h('button',{class:'bad',onclick:async()=>{
+        if (!confirm('刪除看板「'+b.name+'」會一併刪除其中所有留言，確定嗎？')) return;
+        const x = await api({action:'a_boardDel',key:S.key,id:b.id}); if(!x.ok){ msg.textContent=x.error; return; } reload();
+      }},'刪除看板') : '',
+      h('button',{onclick:async()=>{
+        const x = await api({action:'a_boardSave',key:S.key,id:b.id||'',name:n.value,desc:d.value,order:o.value,welcomeOn:w.checked,welcome:wt.value,rules:rl.value});
+        if (!x.ok){ msg.textContent = x.error; return; } reload();
+      }},'儲存')));
+}
+async function adminLoad(){
+  const A = $('#v-admin');
+  let r;
+  try{ r = await api({action:'a_data',key:S.key}); if(!r.ok) throw new Error(r.error); }
+  catch(e){ alert(e.message); S.key=null; SS.set('ak',null); return nav('#home'); }
+  const call = async body=>{
+    const x = await api({...body,key:S.key});
+    if (!x.ok){ alert(x.error); return; }
+    await adminLoad();
+  };
+  const bname = {}; r.boards.forEach(b=>bname[b.id]=b.name);
+  const t = h('input',{type:'text',maxlength:40,value:r.site.title});
+  const reg = h('input',{type:'checkbox'}); reg.checked = r.site.regOpen;
+  const ver = h('input',{type:'checkbox'}); ver.checked = r.site.verify;
+  const nt = h('textarea',{maxlength:300,placeholder:'公告（留空則不顯示）'}); nt.value = r.site.notice;
+  const msg = h('span',{class:'meta'});
+  A.replaceChildren(
+    h('div',{class:'row'},h('b',{},'管理後台'),h('button',{class:'sec',onclick:()=>nav('#home')},'返回討論板')),
+    h('div',{class:'box'},h('b',{},'網站設定'),h('label',{},'網站名稱',t),
+      h('label',{class:'sw'},reg,'開放新會員註冊'),
+      h('label',{class:'sw'},ver,'啟用 Email 驗證碼登入'+(r.quota!=null?'（今日剩餘寄信額度：'+r.quota+'）':'')),nt,
+      h('div',{class:'row'},msg,h('button',{onclick:async()=>{
+        const x = await api({action:'a_save',key:S.key,title:t.value,regOpen:reg.checked,verify:ver.checked,notice:nt.value});
+        msg.textContent = x.ok ? '已儲存' : x.error;
+      }},'儲存設定'))),
+    h('div',{class:'box'},h('b',{},'看板管理（歡迎頁、板規）'),
+      r.boards.map(b=>h('details',{},h('summary',{},b.name),boardForm(b,adminLoad))),
+      h('details',{},h('summary',{},'＋ 新增看板'),boardForm({},adminLoad)),
+      h('p',{class:'meta'},'置頂與精華：在看板中以管理員身分瀏覽，每則主題下方會出現「置頂」「設為精華」按鈕。')),
+    analysisBox(r.boards),
+    h('div',{class:'box'},h('b',{},'後端升級'),
+      h('p',{class:'meta'},'取得最新版 Code.gs（沿用你目前的管理金鑰）：貼上覆蓋 Apps Script 內容 → 部署 → 管理部署作業 → 編輯 → 新版本。首次升級需重新授權。'),
+      h('button',{class:'sec',onclick:()=>download('Code.gs',CODE.replace('__KEY__',S.key))},'下載最新 Code.gs')),
+    h('div',{class:'box'},h('b',{},'會員（'+r.users.length+'）'),
+      r.users.map(u=>h('div',{class:'item'},
+        h('div',{},h('b',{},u.nick),' ',h('span',{class:'meta'},u.email+' ・ '+new Date(u.created).toLocaleDateString(S.lang)+(u.status==='banned'?' ・ 已停權':''))),
+        h('div',{class:'acts'},
+          h('button',{class:'sec',onclick:()=>call({action:'a_setStatus',nick:u.nick,status:u.status==='banned'?'active':'banned'})},u.status==='banned'?'解除停權':'停權'),
+          h('button',{class:'bad',onclick:()=>{ if(confirm('刪除會員「'+u.nick+'」？（其留言不會被刪除）')) call({action:'a_delUser',nick:u.nick}); }},'刪除會員'))))),
+    h('div',{class:'box'},h('b',{},'最新留言（最多 300 則）'),
+      r.posts.map(p=>h('div',{class:'item'},
+        h('div',{class:'meta'},(p.pin?'📌 ':'')+(p.best?'★ ':''),h('b',{},p.nick),' ・ '+new Date(p.time).toLocaleString(S.lang)+' ・ '+(bname[p.board]||p.board)+(p.parent?' ・ 回覆':'')),
+        h('div',{class:'body'},p.content),
+        h('div',{class:'meta'},'IP '+(p.ip||'—')+' ・ '+([p.city,p.region,p.country].filter(Boolean).join('，')||'未知')+' ・ '+p.email),
+        h('div',{class:'acts'},h('button',{class:'bad',onclick:()=>{ if(confirm('刪除這則留言'+(p.parent?'':'與其所有回覆')+'？')) call({action:'a_delPost',id:p.id}); }},'刪除')))))
+  );
+}
+async function enterAdmin(){
+  show('admin'); $('#v-admin').replaceChildren(h('div',{class:'empty'},'載入中…')); await adminLoad();
+}
+
+/* ---------- 討論分析 ---------- */
+const STOP = new Set(('的 了 是 我 你 他 她 它 在 和 就 也 都 有 不 這 那 嗎 吧 啊 呢 與 及 或 但 而 被 把 給 讓 對 到 說 去 來 要 會 能 可以 因為 所以 但是 如果 沒有 一個 我們 你們 他們 什麼 怎麼 這個 那個 還是 已經 可能 覺得 大家 謝謝 '
+  +'the and for are but not you your that this with have from was were will can has had its they them what when who how why about into just like get got out all any one use http https www com').split(' '));
+function tokens(text){
+  const t = text.toLowerCase().replace(/https?:\/\/\S+/g,' '); let out = [];
+  if (typeof Intl!=='undefined' && Intl.Segmenter){
+    for (const g of new Intl.Segmenter(undefined,{granularity:'word'}).segment(t)) if (g.isWordLike) out.push(g.segment);
+  } else {
+    const re = /[a-z0-9']+|[\u3400-\u9fff]+/g; let m;
+    while ((m = re.exec(t))){ const w = m[0];
+      if (/^[a-z0-9']/.test(w)) out.push(w); else for (let i=0;i<w.length-1;i++) out.push(w.substr(i,2)); }
+  }
+  return out.filter(w=>!STOP.has(w) && !/^\d+$/.test(w) && (/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) ? w.length>=2 : w.length>=3));
+}
+function analyze(r){
+  const roots = {}; r.roots.forEach(x=>roots[x.id]=x);
+  r.posts.forEach(p=>{ if(!p.parent) roots[p.id]=p; });
+  const th = {}, df = {}, tf = {}, users = new Set();
+  r.posts.forEach(p=>{
+    users.add(p.nick);
+    if (p.parent){ const t = th[p.parent] || (th[p.parent]={n:0,who:new Set()}); t.n++; t.who.add(p.nick); }
+    const ts = tokens(p.content);
+    ts.forEach(w=>{ tf[w]=(tf[w]||0)+1; });
+    new Set(ts).forEach(w=>{ df[w]=(df[w]||0)+1; });
+  });
+  const threads = Object.keys(th).filter(id=>roots[id]).map(id=>({root:roots[id],n:th[id].n,who:th[id].who.size}))
+    .sort((a,b)=>b.n-a.n||b.who-a.who).slice(0,20);
+  const kws = Object.keys(df).map(w=>({w,df:df[w],tf:tf[w]})).sort((a,b)=>b.df-a.df||b.tf-a.tf).slice(0,20);
+  const tops = r.posts.filter(p=>!p.parent).length;
+  return {threads,kws,total:r.posts.length,tops,reps:r.posts.length-tops,users:users.size,cut:r.truncated};
+}
+function rankList(title,items){
+  const box = [h('b',{},title)];
+  if (!items.length) return box.concat(h('div',{class:'meta'},'此期間沒有資料'));
+  return box.concat(items.map((x,i)=>h('div',{class:'item'},
+    h('div',{},(i+1)+'. ',h('b',{},x.label),' ',h('span',{class:'meta'},x.sub)),
+    h('div',{class:'bar'},h('i',{style:'width:'+Math.max(3,Math.round(x.n/items[0].n*100))+'%'})))));
+}
+let ANBOX = null, ANSEL = null;
+function analysisBox(boards){
+  if (!ANBOX){
+    const z = n=>String(n).padStart(2,'0'), ymd = d=>d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());
+    const a = h('input',{type:'date'}), b = h('input',{type:'date'}), out = h('div'), msg = h('div',{class:'err'});
+    ANSEL = h('select',{'aria-label':'看板',style:'max-width:100%'});
+    const setRange = days=>{ const e = new Date(), s = new Date(); s.setDate(e.getDate()-days+1); a.value = ymd(s); b.value = ymd(e); };
+    setRange(30);
+    const run = async()=>{
+      msg.textContent = ''; out.replaceChildren();
+      if (!a.value || !b.value){ msg.textContent = '請選擇起迄日期'; return; }
+      const from = new Date(a.value+'T00:00:00').getTime(), to = new Date(b.value+'T23:59:59.999').getTime();
+      if (!(from<=to)){ msg.textContent = '起日不可晚於迄日'; return; }
+      out.append(h('div',{class:'meta'},'分析中…'));
+      try{
+        const r = await api({action:'a_range',key:S.key,from,to,board:ANSEL.value}); if (!r.ok) throw new Error(r.error);
+        const A = analyze(r);
+        out.replaceChildren(
+          h('div',{class:'sum'},'期間共 '+A.total+' 則留言（主題 '+A.tops+'、回應 '+A.reps+'），'+A.users+' 位會員發言。'+(A.cut?'（資料量過大，僅分析最新 8000 則）':'')),
+          ...rankList('回應數 Top 20 討論串',A.threads.map(x=>({
+            label:x.root.content.replace(/\s+/g,' ').slice(0,60)||'（無內容）',n:x.n,
+            sub:x.root.nick+' ・ '+new Date(x.root.time).toLocaleDateString(S.lang)+' ・ 期間內 '+x.n+' 則回應 ・ '+x.who+' 人參與'}))),
+          h('div',{style:'height:14px'}),
+          ...rankList('關鍵字 Top 20',A.kws.map(x=>({label:x.w,n:x.df,sub:'出現於 '+x.df+' 則留言（共 '+x.tf+' 次）'}))));
+      }catch(e){ out.replaceChildren(); msg.textContent = e.message; }
+    };
+    ANBOX = h('div',{class:'box'},h('b',{},'討論分析'),
+      h('div',{class:'row'},ANSEL),
+      h('div',{class:'row'},h('label',{class:'sw'},'起',a),h('label',{class:'sw'},'迄',b)),
+      h('div',{class:'row'},h('button',{class:'sec',onclick:()=>setRange(7)},'近 7 天'),h('button',{class:'sec',onclick:()=>setRange(30)},'近 30 天'),
+        h('button',{onclick:run},'開始分析')),msg,out);
+  }
+  const keep = ANSEL.value;
+  ANSEL.replaceChildren(h('option',{value:''},'全部看板'),...boards.map(b=>h('option',{value:b.id},b.name)));
+  ANSEL.value = keep;
+  return ANBOX;
+}
+
+function bbs(){
+  $('#app').innerHTML = '<header><button id="back" class="ghost" aria-label="返回看板列表" hidden>‹ 返回</button><h1 id="ttl">討論板</h1><label class="sw"><input type="checkbox" id="auto">自動翻譯</label><select id="lang" aria-label="翻譯目標語言"></select><span id="who" class="meta"></span><button id="authBtn"></button></header>'
+  + '<main><div id="notice"></div>'
+  + '<section id="v-home"><div class="grid" id="boards"></div><p class="meta" style="text-align:center"><button class="ghost" id="adm">管理</button></p></section>'
+  + '<section id="v-welcome" hidden></section>'
+  + '<section id="v-board" hidden><div id="bhead"></div><div id="compose" class="box"></div><div id="list" aria-live="polite"></div></section>'
+  + '<section id="v-admin" hidden></section></main>'
+  + '<dialog id="dlg"><form id="authForm"><div class="tabs"><button type="button" id="tReg" class="on">註冊</button><button type="button" id="tLog">登入</button></div>'
+  + '<input id="aEmail" type="email" placeholder="Email" required autocomplete="email"><input id="aNick" type="text" placeholder="暱稱（2–20 字，不需真名）" minlength="2" maxlength="20" required>'
+  + '<input id="aCode" type="text" inputmode="numeric" maxlength="6" placeholder="6 位數驗證碼" autocomplete="one-time-code" hidden><div class="meta" id="aInfo"></div><div class="err" id="aErr"></div><button id="aGo">寄送驗證碼</button><button type="button" class="sec" id="aRe" hidden>重新寄送驗證碼</button><button type="button" class="ghost" id="aBack" hidden>修改 Email 或暱稱</button><button type="button" class="ghost" id="aGuest">以訪客身分瀏覽（不能留言）</button></form></dialog>'
+  + '<dialog id="kdlg"><form id="kForm"><b>管理員驗證</b><input id="kIn" type="password" placeholder="管理金鑰" required autocomplete="off"><button>進入後台</button><button type="button" class="ghost" id="kCancel">取消</button></form></dialog>'
+  + '<dialog id="rdlg"><div id="rbody"></div><div class="row"><button id="rClose">關閉</button></div></dialog>';
+  $('#tReg').onclick = ()=>setMode('reg'); $('#tLog').onclick = ()=>setMode('log');
+  $('#aGuest').onclick = ()=>$('#dlg').close();
+  $('#dlg').addEventListener('close',resetAuth); $('#aBack').onclick = resetAuth;
+  $('#aRe').onclick = async()=>{ try{ await sendCodeReq(); }catch(err){ $('#aErr').textContent = err.message; } };
+  $('#authForm').onsubmit = async e=>{
+    e.preventDefault(); const go = $('#aGo'); go.disabled = true; $('#aErr').textContent = '';
+    try{
+      if (S.site.verify && S.astep!=='code'){ await sendCodeReq(); return; }
+      const email = $('#aEmail').value, nick = $('#aNick').value;
+      const r = S.site.verify ? await api({action:'verify',email,nick,code:$('#aCode').value.trim()})
+                              : await api({action:S.mode==='reg'?'register':'login',email,nick});
+      if (!r.ok) throw new Error(r.error);
+      S.token=r.token; S.nick=r.nick; LS.set('tk',r.token); LS.set('nk',r.nick); $('#dlg').close(); head();
+    }catch(err){ $('#aErr').textContent = err.message; }
+    finally{ go.disabled = false; }
+  };
+  $('#authBtn').onclick = ()=> S.token ? logout() : $('#dlg').showModal();
+  $('#back').onclick = ()=>nav('#home');
+  $('#ttl').onclick = ()=>nav('#home');
+  $('#rClose').onclick = ()=>$('#rdlg').close();
+  $('#adm').onclick = ()=> S.key ? nav('#admin') : $('#kdlg').showModal();
+  $('#kCancel').onclick = ()=>$('#kdlg').close();
+  $('#kForm').onsubmit = async e=>{
+    e.preventDefault();
+    try{
+      const r = await api({action:'a_verify',key:$('#kIn').value});
+      if (!r.ok) throw new Error(r.error);
+      S.key = $('#kIn').value; SS.set('ak',S.key); $('#kIn').value=''; $('#kdlg').close(); nav('#admin');
+    }catch(err){ alert(err.message); }
+  };
+  const sel = $('#lang');
+  Object.entries(LANGS).forEach(([k,v])=>sel.append(h('option',{value:k},v))); sel.value = S.lang;
+  sel.onchange = ()=>{ S.lang=sel.value; LS.set('lang',S.lang); S.orig.clear(); if(S.view==='board') render(); };
+  $('#auto').checked = S.auto;
+  $('#auto').onchange = e=>{ S.auto=e.target.checked; LS.set('auto',S.auto?'1':'0'); S.orig.clear(); if(S.view==='board') render(); };
+  window.addEventListener('hashchange',route);
+  head(); route();
+  if (!window._poll) window._poll = setInterval(()=>{
+    if (!API || document.hidden || document.querySelector('dialog[open]')) return;
+    if ([...document.querySelectorAll('#v-board textarea')].some(t=>t.value)) return;
+    if (S.view==='board' || S.view==='home') load();
+  },60000);
+}
+
+API ? bbs() : installer();
+</script>
+</body>
+</html>
